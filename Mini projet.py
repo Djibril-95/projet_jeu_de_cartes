@@ -36,5 +36,12 @@ class Paquet:
 
 
 class joueur:
-    def __init__(nom,cartes):
+    def __init__(self, nom,cartes):
+        self.nom = nom
+        self.cartes= cartes
+        
+    def tirer_carte(self):
+        return self.cartes.pop(0)
+    
+
         
