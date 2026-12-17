@@ -55,18 +55,23 @@ class jeu:
         self.paquet = Paquet()
         self.paquet.melanger()
         self.pot = []
+        self.mode_auto = False
+        self.quitter = False
 
     def est_termine(self):
-        return len(self.j1.cartes) == 0 or len(self.j2.cartes) == 0
+        return self.quitter or len(self.j1.cartes) == 0 or len(self.j2.cartes) == 0
 
     def jouer_tour(self):
         if self.est_termine():
             return
 
-        choix = input("Appuie sur Entrée pour jouer ce tour (ou 'q' pour arrêter) : ")
-        if choix.lower() == "q":
-            self.j1.cartes = []
-            return
+        if not self.mode_auto:
+            choix = input("Entrée = tour suivant | 'a' = mode auto | 'q' = quitter : ").strip().lower()
+            if choix == "q":
+                self.quitter = True
+                return
+            if choix == "a":
+                self.mode_auto = True
 
         carte_j1 = self.j1.tirer_carte()
         carte_j2 = self.j2.tirer_carte()
@@ -108,11 +113,23 @@ class jeu:
             return nouvelle_j1, nouvelle_j2, [cachee_j1, cachee_j2]
         return None
 
-    def lancer_partie(self):
-        while not self.est_termine():
-            self.jouer_tour()
+    def lancer_partie(self, max_tours=500):
+        choix_depart = input("Choisir le mode ('a' = auto, Entrée = tour par tour, 'q' = quitter) : ").strip().lower()
+        if choix_depart == "q":
+            print("Partie annulée.")
+            return
+        if choix_depart == "a":
+            self.mode_auto = True
 
-        if len(self.j1.cartes) > len(self.j2.cartes):
+        tours = 0
+        while not self.est_termine() and tours < max_tours:
+            self.jouer_tour()
+            
+            tours += 1
+
+        if self.quitter:
+            print("Partie quittée.")
+        elif len(self.j1.cartes) > len(self.j2.cartes):
             print(f"Victoire de {self.j1.nom} !")
         elif len(self.j2.cartes) > len(self.j1.cartes):
             print(f"Victoire de {self.j2.nom} !")
