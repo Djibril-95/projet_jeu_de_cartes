@@ -36,17 +36,18 @@ class Paquet:
 
 
 class joueur:
-    def __init__(self, nom,cartes):
+    def __init__(self, nom, cartes):
         self.nom = nom
-        self.cartes= cartes
-        
+        self.cartes = cartes
+
     def tirer_carte(self):
         return self.cartes.pop(0)
-    
+
     def ajouter_cartes(self, cartes_gagnees):
-        for carte in cartes_gagnees:
-            self.cartes.append(carte)
-        
+        for c in cartes_gagnees:
+            self.cartes.append(c)
+
+
 class jeu:
     def __init__(self, j1, j2):
         self.j1 = j1
@@ -66,14 +67,15 @@ class jeu:
         carte_j2 = self.j2.tirer_carte()
         self.pot.extend([carte_j1, carte_j2])
 
+        print(f"Tour : {carte_j1} vs {carte_j2} | {self.j1.nom}: {len(self.j1.cartes)} - {self.j2.nom}: {len(self.j2.cartes)}")
+
         while carte_j1.valeurs == carte_j2.valeurs:
             resultat_bataille = self.gerer_bataille()
             if resultat_bataille is None:
-                # Si un joueur n'a plus assez de cartes pour continuer la bataille
                 if len(self.j1.cartes) == 0:
-                    self.j2.ajouter_cartes(self.pot + [carte_j1, carte_j2])
+                    self.j2.ajouter_cartes(self.pot)
                 else:
-                    self.j1.ajouter_cartes(self.pot + [carte_j1, carte_j2])
+                    self.j1.ajouter_cartes(self.pot)
                 self.pot = []
                 return
 
@@ -111,7 +113,7 @@ class jeu:
             print(f"Victoire de {self.j2.nom} !")
         else:
             print("Match nul !")
-            
+
 
 paquet = Paquet()
 paquet.melanger()
@@ -120,11 +122,5 @@ main1, main2 = paquet.distribuer()
 j1 = joueur("Alice", main1)
 j2 = joueur("Bob", main2)
 
-print("Carte 1 de Alice :", j1.tirer_carte())
-print("Carte 1 de Bob :", j2.tirer_carte())
-print("Cartes restantes Alice :", len(j1.cartes), "| Bob :", len(j2.cartes))
-
-        
-
-        
-        
+partie = jeu(j1, j2)
+partie.lancer_partie()
