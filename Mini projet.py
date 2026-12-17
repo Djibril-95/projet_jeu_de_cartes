@@ -75,3 +75,10 @@ class jeu:
         else:
         
             return None
+        
+    def jouer_partie(self):
+        while not self.est_termine():
+            self.jouer_tour()
+
+        
+        
