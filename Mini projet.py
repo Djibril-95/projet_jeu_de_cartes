@@ -59,3 +59,19 @@ class jeu:
         while len(self.j1.cartes) > 0 and len(self.j2.cartes) > 0:
             carte_j1 = self.j1.tirer_carte() 
             carte_j2 = self.j2.tirer_carte()
+            
+    def gerer_bataille (self):
+        if len(self.j1.cartes) >= 2 and len(self.j2.cartes) >= 2:
+       
+            cachee_j1 = self.j1.tirer_carte()
+            cachee_j2 = self.j2.tirer_carte()
+        
+        
+            nouvelle_j1 = self.j1.tirer_carte()
+            nouvelle_j2 = self.j2.tirer_carte()
+        
+       
+            return nouvelle_j1, nouvelle_j2, [cachee_j1, cachee_j2]
+        else:
+        
+            return None
