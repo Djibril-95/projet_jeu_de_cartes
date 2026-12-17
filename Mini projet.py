@@ -52,7 +52,7 @@ class jeu:
         self.j1 = j1
         self.j2 = j2
         self.cartes = Paquet()
-        self.paquet.melanger()
+        self.paquet.Paquet()
         self.cartes.distribuer()
         
     def jouer_tour(self):
@@ -91,7 +91,15 @@ class jeu:
             print(f"Victoire de {self.j2.nom} !")
         
         
+paquet = Paquet()
+paquet.melanger()
+main1, main2 = paquet.distribuer()
 
+j1 = joueur("Alice", main1)
+j2 = joueur("Bob", main2)
+
+partie = jeu(j1, j2)
+partie.lancer_partie()
 
 
         
