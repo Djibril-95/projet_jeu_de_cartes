@@ -55,9 +55,7 @@ class jeu:
         self.paquet.melanger()
         self.cartes.distribuer()
         
-        
-        
-        
-    
-
-        
+    def jouer_tour(self):
+        while len(self.j1.cartes) > 0 and len(self.j2.cartes) > 0:
+            carte_j1 = self.j1.tirer_carte() 
+            carte_j2 = self.j2.tirer_carte()
