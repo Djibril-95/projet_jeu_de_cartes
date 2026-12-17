@@ -79,6 +79,22 @@ class jeu:
     def jouer_partie(self):
         while not self.est_termine():
             self.jouer_tour()
+            
+    def lancer_partie(self):
+        while not self.est_termine():
+            self.jouer_tour()
+
+   
+        if len(self.j1.cartes) > 0:
+            print(f"Victoire de {self.j1.nom} !")
+        else:
+            print(f"Victoire de {self.j2.nom} !")
+        
+        
+
+
+
+        
 
         
         
