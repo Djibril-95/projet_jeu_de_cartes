@@ -43,5 +43,21 @@ class joueur:
     def tirer_carte(self):
         return self.cartes.pop(0)
     
+    def ajouter_cartes(self, cartes_gagnees):
+        for carte in cartes_gagnees:
+            self.cartes.append(carte)
+        
+class jeu:
+    def __init__(self, j1, j2):
+        self.j1 = j1
+        self.j2 = j2
+        self.cartes = Paquet()
+        self.paquet.melanger()
+        self.cartes.distribuer()
+        
+        
+        
+        
+    
 
         
