@@ -63,6 +63,11 @@ class jeu:
         if self.est_termine():
             return
 
+        choix = input("Appuie sur Entrée pour jouer ce tour (ou 'q' pour arrêter) : ")
+        if choix.lower() == "q":
+            self.j1.cartes = []
+            return
+
         carte_j1 = self.j1.tirer_carte()
         carte_j2 = self.j2.tirer_carte()
         self.pot.extend([carte_j1, carte_j2])
